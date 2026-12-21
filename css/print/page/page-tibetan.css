@@ -7,12 +7,30 @@
 body[script="Tibt"] .chapter {page:scripture-tibetan}
 @page scripture-tibetan {
     counter-reset: footnote;
-    @top-left   {content: string(term, last);font-size: 8pt;color: #222;margin: .2in 0 .1in}
-    @top-center {content: counter(page, tibetan);font-size: 8pt;color: #222;margin: .2in 0 .1in}
-    @top-right  {content: string(term, first);font-size: 8pt;color: #222;margin: .2in 0 .1in}
+    @top-left {content: string(term, last);font-size: 8pt;color: #222;margin: .6in 0 .1in}
+    @top-center {content: counter(page, tibetan);font-size: 8pt;color: #222;margin: .6in 0 .1in}
+    @top-right {content: string(term, first);font-size: 8pt;color: #222;margin: .6in 0 .1in}
 }
 @page scripture-tibetan:first {
     @top-left   {content: normal}
     @top-center {content: normal}
     @top-right  {content: normal}
+}
+
+/*
+    Tibetan is written without spaces between words. A zero-width space is
+    inserted after every tsheg during conversion (insertBreakOpportunities in
+    convert/prince/converter.go), which is where a line should break; that took
+    BODNTB from 1562 pages of overflowing text to 1306 that fit.
+
+    A residual few points of ink still overhang the column. It is not a
+    line-breaking problem: word-break: break-all and padding on the text
+    container both change nothing, so the lines are breaking correctly and
+    something else draws past the box. Left unresolved rather than papered
+    over; the validator reports it as pdf-margin-too-small.
+*/
+
+body[script="Tibt"] .scripture-content {
+    padding-left: 3mm;
+    padding-right: 3mm;
 }

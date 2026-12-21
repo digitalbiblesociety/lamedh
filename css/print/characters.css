@@ -83,7 +83,8 @@
 
 /* Words of Jesus */
 /* https://ubsicap.github.io/usfm/characters/index.html#wj-wj */
-.wj {color:#d22}
+/* Never red: print interiors are monochrome. */
+.wj {color:inherit}
 
 /* ================================================================ */
 /* ====================== Character Styling ======================= */

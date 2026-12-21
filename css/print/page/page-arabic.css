@@ -11,9 +11,9 @@
 body[script="Arab"] .chapter {page:scripture-arab}
 @page scripture-arab {
     counter-reset: footnote;
-    @top-left   {content: string(term, last);font-size: 8pt;color: #222;margin: .2in 0 .1in}
-    @top-center {content: counter(page, arabic-indic);font-size: 8pt;color: #222;margin: .2in 0 .1in}
-    @top-right  {content: string(term, first);font-size: 8pt;color: #222;margin: .2in 0 .1in}
+    @top-left   {content: string(term, last);font-size: 8pt;color: #222;margin: .6in 0 .1in}
+    @top-center {content: counter(page, arabic-indic);font-size: 8pt;color: #222;margin: .6in 0 .1in}
+    @top-right  {content: string(term, first);font-size: 8pt;color: #222;margin: .6in 0 .1in}
 }
 @page scripture-arab:first {
     @top-left   {content: normal}
@@ -34,9 +34,9 @@ body[script="Arab"] .chapter {page:scripture-arab}
 body[lang="fas"] .chapter {page:scripture-persian}
 @page scripture-persian {
     counter-reset: footnote;
-    @top-left   {content: string(term, last);font-size: 8pt;color: #222;margin: .2in 0 .1in}
-    @top-center {content: counter(page, persian);font-size: 8pt;color: #222;margin: .2in 0 .1in;direction: rtl}
-    @top-right  {content: string(term, first);font-size: 8pt;color: #222;margin: .2in 0 .1in}
+    @top-left   {content: string(term, last);font-size: 8pt;color: #222;margin: .6in 0 .1in}
+    @top-center {content: counter(page, persian);font-size: 8pt;color: #222;margin: .6in 0 .1in;direction: rtl}
+    @top-right  {content: string(term, first);font-size: 8pt;color: #222;margin: .6in 0 .1in}
 }
 @page scripture-persian:first {
     @top-left   {content: normal}

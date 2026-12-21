@@ -17,9 +17,9 @@ body[script="Hans"] .chapter,
 body[script="Hang"] .chapter {page:scripture-cjk}
 @page scripture-cjk {
     counter-reset: footnote;
-    @top-left   {content: string(term, last);font-size: 8pt;color: #222;margin: .2in 0 .1in}
-    @top-center {content: counter(page, cjk-decimal);font-size: 8pt;color: #222;margin: .2in 0 .1in}
-    @top-right  {content: string(term, first);font-size: 8pt;color: #222;margin: .2in 0 .1in}
+    @top-left   {content: string(term, last);font-size: 8pt;color: #222;margin: .6in 0 .1in}
+    @top-center {content: counter(page, cjk-decimal);font-size: 8pt;color: #222;margin: .6in 0 .1in}
+    @top-right  {content: string(term, first);font-size: 8pt;color: #222;margin: .6in 0 .1in}
 }
 @page scripture-cjk:first {
     @top-left   {content: normal}
@@ -44,9 +44,9 @@ body[script="Hang"] .chapter {page:scripture-cjk}
 body[script="Jpan"] .chapter {page:scripture-japanese}
 @page scripture-japanese {
     counter-reset: footnote;
-    @top-left   {content: string(term, last);font-size: 8pt;color: #222;margin: .2in 0 .1in}
-    @top-center {content: counter(page, japanese-formal);font-size: 8pt;color: #222;margin: .2in 0 .1in}
-    @top-right  {content: string(term, first);font-size: 8pt;color: #222;margin: .2in 0 .1in}
+    @top-left   {content: string(term, last);font-size: 8pt;color: #222;margin: .6in 0 .1in}
+    @top-center {content: counter(page, japanese-formal);font-size: 8pt;color: #222;margin: .6in 0 .1in}
+    @top-right  {content: string(term, first);font-size: 8pt;color: #222;margin: .6in 0 .1in}
 }
 @page scripture-japanese:first {
     @top-left   {content: normal}

@@ -7,12 +7,27 @@
 body[script="Laoo"] .chapter {page:scripture-lao}
 @page scripture-lao {
     counter-reset: footnote;
-    @top-left   {content: string(term, last);font-size: 8pt;color: #222;margin: .2in 0 .1in}
-    @top-center {content: counter(page, lao);font-size: 8pt;color: #222;margin: .2in 0 .1in}
-    @top-right  {content: string(term, first);font-size: 8pt;color: #222;margin: .2in 0 .1in}
+    @top-left   {content: string(term, last);font-size: 8pt;color: #222;margin: .6in 0 .1in}
+    @top-center {content: counter(page, lao);font-size: 8pt;color: #222;margin: .6in 0 .1in}
+    @top-right  {content: string(term, first);font-size: 8pt;color: #222;margin: .6in 0 .1in}
 }
 @page scripture-lao:first {
     @top-left   {content: normal}
     @top-center {content: normal}
     @top-right  {content: normal}
+}
+
+/*
+    Lao is written without spaces between words, and unlike Tibetan it has
+    no separator character to break on: the break points are syllable
+    boundaries that need dictionary or cluster analysis Prince does not do.
+    Without this, a whole clause stays on one line and runs off the page.
+
+    break-all is a blunt instrument, and it can break mid-syllable, but the
+    alternative measured on a 260pt column was a single 280pt line overflowing
+    into the margin. overflow-wrap: anywhere has no effect here.
+*/
+body[script="Laoo"] .scripture-content,
+body[script="Laoo"] .chapter {
+    word-break: break-all;
 }

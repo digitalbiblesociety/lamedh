@@ -7,9 +7,9 @@
 body[script="Deva"] .chapter {page:scripture-devanagari}
 @page scripture-devanagari {
     counter-reset: footnote;
-    @top-left   {content: string(term, last);font-size: 8pt;color: #222;margin: .2in 0 .1in}
-    @top-center {content: counter(page, devanagari);font-size: 8pt;color: #222;margin: .2in 0 .1in}
-    @top-right  {content: string(term, first);font-size: 8pt;color: #222;margin: .2in 0 .1in}
+    @top-left   {content: string(term, last);font-size: 8pt;color: #222;margin: .6in 0 .1in}
+    @top-center {content: counter(page, devanagari);font-size: 8pt;color: #222;margin: .6in 0 .1in}
+    @top-right  {content: string(term, first);font-size: 8pt;color: #222;margin: .6in 0 .1in}
 }
 @page scripture-devanagari:first {
     @top-left   {content: normal}

@@ -6,8 +6,41 @@
     <xsl:param name="suffix" as="xs:string" required="yes" />
     <xsl:param name="portion" as="xs:string" required="yes" />
     <xsl:param name="page_count" as="xs:integer" required="yes" />
+    <!--
+        web = "true" builds for screen reading rather than print: symmetric
+        margins, because a digital file has no spine to lose text into.
+    -->
+    <xsl:param name="web" as="xs:string" select="''" />
 
-    <xsl:param name="metadata" select="document(concat($api_url,$bible_id,'?format=xml&amp;include_pod=true&amp;cacheclear=true&amp;trim=',$trim,'&amp;scope=',$scope))"/>
+    <!--
+        Page geometry, in millimetres, supplied by the converter from the
+        shared vendor table (convert/validate/podlayout.go). Empty means the
+        caller did not supply it, and interior-trims.xslt is used instead.
+
+        These exist because the same decision was being made in four places
+        that had drifted: this stylesheet rounded Lulu's inside margins to
+        whole millimetres while the Go table kept the exact inches, so a
+        "1 inch" binding margin was 25mm here and 25.4mm there.
+    -->
+    <xsl:param name="page_width" as="xs:string" select="''" />
+    <xsl:param name="page_height" as="xs:string" select="''" />
+    <xsl:param name="margin_outside" as="xs:string" select="''" />
+    <xsl:param name="margin_inside" as="xs:string" select="''" />
+    <xsl:param name="margin_top" as="xs:string" select="''" />
+    <xsl:param name="margin_bottom" as="xs:string" select="''" />
+
+    <!--
+        metadata_url loads the metadata document as-is, for callers that hand
+        us a local file rather than the API. The api_url branch appends a query
+        string, which a file:// URL cannot carry: document() then silently
+        returns an empty sequence and every pod setting (font, font_size,
+        columns, line_height) falls back to a stylesheet default, with no error
+        anywhere to say the metadata never loaded.
+    -->
+    <xsl:param name="metadata_url" as="xs:string" select="''" />
+    <xsl:param name="metadata" select="if ($metadata_url != '')
+        then document($metadata_url)
+        else document(concat($api_url,$bible_id,'?format=xml&amp;include_pod=true&amp;cacheclear=true&amp;trim=',$trim,'&amp;scope=',$scope))"/>
     <xsl:variable name="dimensions" select="document('interior-trims.xslt')/*/xsl:variable[@name='trims']/trim[@variation = $trim]" />
     <xsl:variable name="book_list" select="document('../helpers/book_list.xslt')/*/xsl:variable[@name='book_list']/code[$portion=(@section, @section_group, @testament, @canon, @usfm)]" />
 

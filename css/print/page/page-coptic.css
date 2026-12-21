@@ -12,9 +12,9 @@
     body[script="Copt"] .chapter {page:scripture-copt}
     @page scripture-bengali {
         counter-reset: footnote;
-        @top-left   {content: string(term, first);font-size:10pt;color: #222;margin: .2in 0 .1in}
-        @top-center {content: prince-script(bengcounter, counter(page));font-size:10pt;color: #222;margin: .2in 0 .1in}
-        @top-right  {content: string(term, last);font-size:10pt;color: #222;margin: .2in 0 .1in}
+        @top-left   {content: string(term, first);font-size:10pt;color: #222;margin: .6in 0 .1in}
+        @top-center {content: prince-script(bengcounter, counter(page));font-size:10pt;color: #222;margin: .6in 0 .1in}
+        @top-right  {content: string(term, last);font-size:10pt;color: #222;margin: .6in 0 .1in}
     }
     @page scripture-bengali:first {
         @top-left   {content: normal}
