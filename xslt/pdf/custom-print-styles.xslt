@@ -1,6 +1,13 @@
 <xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
 <xsl:template name="header_styles">
+    <xsl:variable name="font_family">
+        <xsl:value-of select="concat('&quot;', $metadata/data/pod/font, '&quot;')" />
+        <xsl:for-each select="$metadata/data/pod/font_fallback">
+            <xsl:value-of select="concat(', &quot;fallback ', ., '&quot;')" />
+        </xsl:for-each>
+        <xsl:text>, serif</xsl:text>
+    </xsl:variable>
     <link href="../../css/reset.css" rel="stylesheet" type="text/css" />
     <link href="../../css/print.css" rel="stylesheet" type="text/css" />
     <link href="../../css/print/toc.css" rel="stylesheet" type="text/css" />
@@ -98,15 +105,15 @@
             </xsl:choose>
 
             @top-right {
-                font-family: '<xsl:value-of select="$metadata/data/pod/font_bold" />';
+                font-family: <xsl:value-of select="$font_family" />;
                 font-weight: bold;
             }
             @top-left {
-                font-family: '<xsl:value-of select="$metadata/data/pod/font_bold" />';
+                font-family: <xsl:value-of select="$font_family" />;
                 font-weight: bold;
             }
             @bottom-center {
-                font-family: '<xsl:value-of select="$metadata/data/pod/font" />';
+                font-family: <xsl:value-of select="$font_family" />;
             }
         }
         .scripture-content {
@@ -164,13 +171,22 @@
                     font-family: "<xsl:value-of select="$metadata/data/pod/font" />";
                     src: url("<xsl:value-of select="concat($font_dir, $metadata/data/pod/font)" />") format("<xsl:value-of select="$metadata/data/pod/font_format" />");
                 }
+                <!-- Without a bold file of its own, Prince emboldens the regular face. -->
+                <xsl:if test="$metadata/data/pod/font_bold != '' and $metadata/data/pod/font_bold != $metadata/data/pod/font">
                 @font-face {
-                    font-family: "<xsl:value-of select="$metadata/data/pod/font_bold" />";
+                    font-family: "<xsl:value-of select="$metadata/data/pod/font" />";
                     src: url("<xsl:value-of select="concat($font_dir, $metadata/data/pod/font_bold)" />") format("<xsl:value-of select="$metadata/data/pod/font_format" />");
                     font-weight: bold;
                 }
+                </xsl:if>
+                <xsl:for-each select="$metadata/data/pod/font_fallback">
+                @font-face {
+                    font-family: "fallback <xsl:value-of select="." />";
+                    src: url("<xsl:value-of select="concat($font_dir, .)" />");
+                }
+                </xsl:for-each>
                 * {
-                    font-family: '<xsl:value-of select="$metadata/data/pod/font" />', serif;
+                    font-family: <xsl:value-of select="$font_family" />;
                 }
             </style>
         </xsl:when>
