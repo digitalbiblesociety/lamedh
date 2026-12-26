@@ -1,6 +1,6 @@
 /* Normal paragraph */
 /* https://ubsicap.github.io/usfm/paragraphs/index.html#p */
-.p, .pc, .po, .m, .pr, .pmo, .pi1, .pi2, .pi3 {
+.p, .pc, .po, .m, .pr, .pmo, .pi1, .pi2, .pi3, .iex, .ip {
     text-indent: 8pt;
 }
 
